@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Encuesta: uso de la inteligencia artificial en los estudios</title>
+<meta name="description" content="Encuesta anónima del curso Principios y Técnicas de Investigación, Universidad Fidélitas.">
+<style>
+  :root{
+    --bg:#f4f6fb; --card:#ffffff; --ink:#1b2333; --muted:#5b6577; --line:#dde2ec;
+    --brand:#16336b; --brand-2:#2456b3; --accent:#e8eefb; --ok:#1f7a4d; --err:#b42318;
+    --radius:14px;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+       background:var(--bg);color:var(--ink);line-height:1.5;font-size:16px}
+  .wrap{max-width:720px;margin:0 auto;padding:0 16px 64px}
+  header.top{background:linear-gradient(135deg,var(--brand),var(--brand-2));color:#fff;padding:36px 0 56px}
+  header.top .wrap{padding-bottom:0}
+  .eyebrow{font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;opacity:.85;margin:0 0 8px}
+  h1{font-size:1.6rem;line-height:1.25;margin:0}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px 20px;margin-top:16px}
+  .intro{margin-top:-36px}
+  .intro p{margin:0 0 10px}
+  .intro p:last-child{margin-bottom:0}
+  .meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+  .pill{background:var(--accent);color:var(--brand);font-size:.82rem;font-weight:600;padding:4px 10px;border-radius:999px}
+  .progress{position:sticky;top:0;z-index:5;background:var(--bg);padding:10px 0 6px}
+  .bar{height:6px;background:var(--line);border-radius:99px;overflow:hidden}
+  .bar span{display:block;height:100%;width:0;background:var(--brand-2);transition:width .25s}
+  .progress small{color:var(--muted);font-size:.8rem}
+  fieldset{border:0;margin:0;padding:0;min-width:0}
+  legend{font-weight:650;font-size:1.05rem;padding:0;margin-bottom:4px;display:flex;gap:8px}
+  legend .n{color:var(--brand-2);flex:none}
+  .hint{color:var(--muted);font-size:.86rem;margin:0 0 12px}
+  .opt{display:flex;align-items:flex-start;gap:12px;padding:11px 12px;border:1px solid var(--line);
+       border-radius:10px;margin-top:8px;cursor:pointer;transition:border-color .15s,background .15s}
+  .opt:hover{border-color:#b9c4da}
+  .opt input{width:20px;height:20px;margin:1px 0 0;flex:none;accent-color:var(--brand-2)}
+  .opt:has(input:checked){border-color:var(--brand-2);background:var(--accent)}
+  .other{margin:8px 0 0 44px;width:calc(100% - 44px);padding:10px 12px;border:1px solid var(--line);border-radius:10px;font:inherit}
+  .q.invalid{border-color:var(--err)}
+  .q .msg{display:none;color:var(--err);font-size:.86rem;margin-top:10px}
+  .q.invalid .msg{display:block}
+  .q[hidden]{display:none}
+  .consent .opt{margin-top:12px}
+  button{font:inherit;font-weight:650;border:0;border-radius:10px;padding:14px 22px;cursor:pointer}
+  .btn{background:var(--brand);color:#fff;width:100%;font-size:1.05rem}
+  .btn:disabled{opacity:.6;cursor:wait}
+  .status{margin-top:12px;font-size:.92rem;color:var(--err);min-height:1.2em}
+  .done{text-align:center;padding:40px 20px}
+  .done h2{margin:8px 0;color:var(--ok)}
+  .done .check{font-size:2.4rem}
+  .banner{background:#fff4e5;border:1px solid #f5c98a;color:#7a4a00;border-radius:10px;padding:10px 12px;font-size:.88rem;margin-top:16px}
+  .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+  footer{color:var(--muted);font-size:.8rem;text-align:center;margin-top:28px}
+  :focus-visible{outline:3px solid #8fb0ff;outline-offset:2px}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <p class="eyebrow">Universidad Fidélitas · Principios y Técnicas de Investigación</p>
+    <h1>Encuesta sobre el uso de la inteligencia artificial en los estudios</h1>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="card intro" id="intro">
+    <p><strong>Compañero(a):</strong></p>
+    <p>Somos estudiantes de la Universidad Fidélitas y estamos realizando un trabajo de investigación sobre el uso de la inteligencia artificial en los estudios universitarios.</p>
+    <p>Le agradecemos responder estas 10 preguntas. La encuesta es <strong>anónima</strong>: no se solicita nombre, correo ni número de carné. La información se utilizará únicamente para nuestro trabajo de la universidad.</p>
+    <div class="meta"><span class="pill">10 preguntas</span><span class="pill">Aprox. 3 minutos</span><span class="pill">Anónima</span></div>
+    <div class="banner" id="pilotBanner" hidden>Modo <strong>prueba piloto</strong>: las respuestas se marcarán como piloto y no se mezclarán con las definitivas.</div>
+    <div class="banner" id="configBanner" hidden>Aún no se ha configurado dónde guardar las respuestas (falta <code>SCRIPT_URL</code>). El formulario funciona, pero no enviará datos.</div>
+  </section>
+
+  <div class="progress" id="progress"><div class="bar"><span id="barFill"></span></div><small id="barText">0 de 10 respondidas</small></div>
+
+  <form id="form" novalidate>
+    <div id="questions"></div>
+
+    <section class="card consent q" id="q-consent">
+      <fieldset>
+        <legend>Consentimiento</legend>
+        <label class="opt"><input type="checkbox" name="consentimiento" value="Sí"><span>Acepto participar de forma voluntaria y entiendo que mis respuestas son anónimas.</span></label>
+      </fieldset>
+      <p class="msg">Debe aceptar para enviar la encuesta.</p>
+    </section>
+
+    <div class="hp" aria-hidden="true"><label>No llenar <input type="text" name="sitio_web" tabindex="-1" autocomplete="off"></label></div>
+
+    <div class="card" style="background:transparent;border:0;padding:0">
+      <button class="btn" id="submit" type="submit">Enviar respuestas</button>
+      <p class="status" id="status" role="alert"></p>
+    </div>
+  </form>
+
+  <section class="card done" id="done" hidden>
+    <div class="check">✓</div>
+    <h2>¡Gracias por participar!</h2>
+    <p>Sus respuestas se registraron correctamente.</p>
+  </section>
+
+  <footer>Grupo 16 · III cuatrimestre 2026</footer>
+</main>
+
+<script>
+/* ================= CONFIGURACIÓN =================
+   Pegue aquí la URL de la aplicación web de Google Apps Script
+   (termina en /exec). Ver instrucciones en Code.gs           */
+const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbz_gC9kdH-ThQTcnyFbizkJ8rFqqJX-IBisrCO-iqudjgLPNCyOxVAE9m6n1NMmHqBK/exec";
+/* ================================================= */
+
+const NINGUNA = "No he utilizado ninguna";
+
+const QUESTIONS = [
+  { id:"p1_herramientas", n:1, multi:true, title:"¿Qué herramientas de inteligencia artificial ha utilizado para sus estudios?",
+    hint:"Puede marcar varias.",
+    options:["ChatGPT","Gemini","Copilot","DeepSeek","Herramientas de la Universidad Fidélitas (Fidebot, bot de investigación)","Herramientas para crear imágenes","Otra",NINGUNA],
+    other:"Otra", exclusive:[NINGUNA] },
+  { id:"p2_frecuencia", n:2, user:true, title:"¿Cada cuánto utiliza la inteligencia artificial para sus trabajos o estudios?",
+    options:["Todos los días","Varias veces por semana","Una vez por semana","Algunas veces al mes","Casi nunca"] },
+  { id:"p3_finalidades", n:3, user:true, multi:true, title:"¿Para qué utiliza la inteligencia artificial en sus estudios?",
+    hint:"Puede marcar varias.",
+    options:["Para buscar información","Para entender mejor un tema o concepto","Para hacer resúmenes","Para generar ideas u organizar trabajos","Para corregir la redacción o la ortografía","Para estudiar para los exámenes","Como apoyo para hacer tareas","Otra"],
+    other:"Otra" },
+  { id:"p4_beneficios", n:4, user:true, multi:true, title:"¿En qué le ha ayudado la inteligencia artificial?",
+    hint:"Puede marcar varias.",
+    options:["A ahorrar tiempo","A entender mejor los temas","A organizar mis trabajos","A estudiar fuera del horario de clases","A hacer los trabajos con más facilidad","No he notado beneficios"],
+    exclusive:["No he notado beneficios"] },
+  { id:"p5_dificultades", n:5, user:true, multi:true, title:"¿Qué problemas ha tenido al utilizar la inteligencia artificial?",
+    hint:"Puede marcar varias.",
+    options:["Me ha dado información incorrecta","A veces no entiendo las respuestas","No sé bien cómo pedirle lo que necesito","No sé qué uso está permitido en cada curso","Limitaciones de acceso (versión gratuita, conexión, etc.)","No he tenido problemas"],
+    exclusive:["No he tenido problemas"] },
+  { id:"p6_formacion", n:6, user:true, title:"¿Ha recibido orientación para utilizar la inteligencia artificial en sus estudios?",
+    options:["Sí, de algún profesor en un curso","Sí, de la universidad (talleres, guías o charlas)","Sí, de ambos","No, aprendí por mi cuenta"] },
+  { id:"p7_riesgos", n:7, multi:true, title:"¿Qué aspectos negativos cree que puede tener el uso de la inteligencia artificial en los estudios?",
+    hint:"Puede marcar varias.",
+    options:["Puede dar información falsa","Puede facilitar que se copien trabajos (plagio)","Puede crear dependencia","Puede hacer que se estudie y se investigue menos","Puede exponer datos personales","No le veo aspectos negativos","No sé"],
+    exclusive:["No le veo aspectos negativos","No sé"] },
+  { id:"p8_verificacion", n:8, user:true, title:"Cuando utiliza información de la inteligencia artificial, ¿la revisa para comprobar que sea correcta?",
+    options:["Siempre","Algunas veces","Nunca"] },
+  { id:"p9_indicaciones", n:9, user:true, title:"¿Toma en cuenta las indicaciones de sus profesores sobre el uso de la inteligencia artificial?",
+    options:["Siempre","Algunas veces","Nunca","No conozco esas indicaciones"] },
+  { id:"p10_declaracion", n:10, user:true, title:"Cuando un curso lo solicita, ¿indica en sus trabajos que utilizó inteligencia artificial?",
+    options:["Siempre","Algunas veces","Nunca","Ningún curso me lo ha solicitado"] },
+];
+const NA = "No aplica (no utiliza IA)";
+
+const params = new URLSearchParams(location.search);
+const TIPO = params.has("piloto") ? "piloto" : "final";
+// Identificador aleatorio de este envío: si se reintenta, el servidor no lo duplica
+const RESP_ID = (crypto.randomUUID ? crypto.randomUUID() : Date.now().toString(36)+Math.random().toString(36).slice(2));
+const $ = s => document.querySelector(s);
+const slug = s => s.normalize("NFD").replace(/[^\w]+/g,"_");
+
+function render(){
+  const box = $("#questions");
+  QUESTIONS.forEach(q=>{
+    const sec = document.createElement("section");
+    sec.className = "card q"; sec.id = "q-"+q.id;
+    const type = q.multi ? "checkbox" : "radio";
+    sec.innerHTML = `<fieldset><legend><span class="n">${q.n}.</span><span>${q.title}</span></legend>
+      ${q.hint?`<p class="hint">${q.hint}</p>`:`<p class="hint">Marque una opción.</p>`}
+      ${q.options.map(o=>`<label class="opt"><input type="${type}" name="${q.id}" value="${o}"><span>${o}</span></label>`+
+        (q.other===o?`<input class="other" type="text" name="${q.id}_otra" placeholder="¿Cuál?" maxlength="120" hidden>`:"")).join("")}
+      </fieldset><p class="msg">Por favor, responda esta pregunta.</p>`;
+    box.appendChild(sec);
+  });
+}
+
+function values(id){ return [...document.querySelectorAll(`input[name="${id}"]:checked`)].map(i=>i.value); }
+function isNonUser(){ return values("p1_herramientas").includes(NINGUNA); }
+function visibleQs(){ return QUESTIONS.filter(q=>!(q.user && isNonUser())); }
+
+function update(e){
+  const t = e && e.target;
+  if(t && t.type==="checkbox" && t.name!=="consentimiento"){
+    const q = QUESTIONS.find(x=>x.id===t.name);
+    if(q && q.exclusive && t.checked){
+      const boxes = document.querySelectorAll(`input[name="${q.id}"]`);
+      if(q.exclusive.includes(t.value)) boxes.forEach(b=>{ if(b!==t) b.checked=false; });
+      else boxes.forEach(b=>{ if(q.exclusive.includes(b.value)) b.checked=false; });
+    }
+  }
+  QUESTIONS.forEach(q=>{
+    if(q.other){
+      const field = document.querySelector(`input[name="${q.id}_otra"]`);
+      field.hidden = !values(q.id).includes(q.other);
+    }
+  });
+  const nonUser = isNonUser();
+  QUESTIONS.forEach(q=>{ if(q.user) $("#q-"+q.id).hidden = nonUser; });
+  const vis = visibleQs();
+  const answered = vis.filter(q=>values(q.id).length).length;
+  $("#barFill").style.width = (answered/vis.length*100)+"%";
+  $("#barText").textContent = `${answered} de ${vis.length} respondidas`;
+  if(t && t.name){ const s = $("#q-"+(t.name.replace(/_otra$/,""))); if(s && values(t.name).length) s.classList.remove("invalid"); }
+  if(t && t.name==="consentimiento" && t.checked) $("#q-consent").classList.remove("invalid");
+}
+
+function validate(){
+  let first = null;
+  visibleQs().forEach(q=>{
+    const ok = values(q.id).length>0;
+    $("#q-"+q.id).classList.toggle("invalid",!ok);
+    if(!ok && !first) first = $("#q-"+q.id);
+  });
+  const c = $('input[name="consentimiento"]').checked;
+  $("#q-consent").classList.toggle("invalid",!c);
+  if(!c && !first) first = $("#q-consent");
+  if(first) first.scrollIntoView({behavior:"smooth",block:"center"});
+  return !first;
+}
+
+function collect(){
+  const nonUser = isNonUser();
+  const data = { id:RESP_ID, tipo:TIPO, consentimiento:"Sí" };
+  QUESTIONS.forEach(q=>{
+    data[q.id] = (q.user && nonUser) ? NA : values(q.id).join("; ");
+    if(q.other){
+      const f = document.querySelector(`input[name="${q.id}_otra"]`);
+      data[q.id+"_otra"] = (!f.hidden && !(q.user && nonUser)) ? f.value.trim() : "";
+    }
+  });
+  return data;
+}
+
+async function submit(ev){
+  ev.preventDefault();
+  $("#status").textContent = "";
+  if(!validate()) { $("#status").textContent = "Faltan respuestas. Revise las preguntas marcadas en rojo."; return; }
+  if(document.querySelector('input[name="sitio_web"]').value) return; // anti-spam
+  const btn = $("#submit"); btn.disabled = true; btn.textContent = "Enviando…";
+  try{
+    const payload = collect();
+    if(!SCRIPT_URL){ console.log("Respuesta (sin enviar, falta SCRIPT_URL):", payload); }
+    else{
+      // Hasta 3 intentos: el primer envío del día puede fallar mientras Google "despierta" el script.
+      // Repetir es seguro porque el servidor ignora un id que ya recibió.
+      let out = null, lastErr = null;
+      for(let intento=1; intento<=3 && !out; intento++){
+        try{
+          const res = await fetch(SCRIPT_URL,{ method:"POST",
+            headers:{"Content-Type":"text/plain;charset=utf-8"}, body:JSON.stringify(payload) });
+          out = await res.json();
+        }catch(e){ lastErr = e; await new Promise(r=>setTimeout(r, 1500*intento)); }
+      }
+      if(!out) throw lastErr || new Error("sin respuesta");
+      if(!out.ok){ $("#status").textContent = out.error || "No se pudo registrar la respuesta.";
+        btn.disabled = false; btn.textContent = "Enviar respuestas"; return; }
+    }
+    try{ if(TIPO==="final") localStorage.setItem("encuesta_ia_enviada","1"); }catch(_){}
+    showDone();
+  }catch(err){
+    $("#status").textContent = "No se pudo enviar. Revise su conexión e intente de nuevo.";
+    btn.disabled = false; btn.textContent = "Enviar respuestas";
+  }
+}
+
+function showDone(){
+  $("#form").hidden = true; $("#progress").hidden = true; $("#intro").hidden = true;
+  $("#done").hidden = false; window.scrollTo({top:0,behavior:"smooth"});
+}
+
+render();
+$("#form").addEventListener("change",update);
+$("#form").addEventListener("input",update);
+$("#form").addEventListener("submit",submit);
+if(TIPO==="piloto") $("#pilotBanner").hidden = false;
+if(!SCRIPT_URL) $("#configBanner").hidden = false;
+try{ if(TIPO==="final" && localStorage.getItem("encuesta_ia_enviada")) showDone(); }catch(_){}
+update();
+</script>
+</body>
+</html>
